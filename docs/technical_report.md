@@ -57,9 +57,9 @@ The system is architected for high-throughput and low-latency environments, with
 
 - **Latency**: The decoupled architecture is designed around a low-latency alert
   path. The latest modular benchmark measured p99 in-memory alert decision
-  latency at 39.364 microseconds on the local development host.
+  latency at 10.875 microseconds on the local development host.
 - **Throughput**: The latest modular benchmark moved 250,000 events through the
-  lock-free queue path at about 8.60M events/sec on the local development host.
+  lock-free queue path at about 8.37M events/sec on the local development host.
 - **Memory Usage**: The use of `std::vector` and custom, pre-allocated circular buffers minimizes dynamic memory allocation and heap fragmentation. This leads to a stable and predictable memory footprint, which is critical for long-running server applications.
 - **Replayability**: The buildable CLI includes deterministic CSV replay for timestamped market-data scenarios, allowing stress cases and depeg sequences to run through the same risk engine as live data. Replay runs produce scenario summaries with alert counts, riskiest symbol, min prices, max scores, max peg deviations, and worst risk level by symbol. When rows include `expected_alert` labels, the report computes TP/FP/TN/FN plus precision and recall for that scenario, and the threshold backtester reports precision, recall, and F1 across candidate alert thresholds.
 
