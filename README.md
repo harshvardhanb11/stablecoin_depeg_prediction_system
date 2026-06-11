@@ -1,28 +1,28 @@
 # Stablecoin Depeg Prediction Engine
 
-A C++17 trading-infrastructure project for monitoring stablecoin peg risk with
-live market data ingestion, deterministic replay testing, explainable risk
-scoring, provider fault tolerance, and a benchmarked low-latency event path.
+A C++17 real-time risk engine for detecting stablecoin depegs from live market
+feeds, replayable stress scenarios, and benchmarked low-latency alert
+pipelines.
 
-Built to be reviewable quickly: one command compiles the project, runs unit
-tests, executes the benchmark, demonstrates sample mode, and validates a labeled
-USDC depeg replay scenario.
+It combines deterministic replay testing, explainable risk scoring, provider
+fault tolerance, and one-command local verification for unit tests, benchmark
+output, sample alerts, and labeled USDC depeg replay.
 
 ## Terminal Dashboard Preview
 
 ![Terminal dashboard preview](docs/images/tui_dashboard.png)
 
-## Reviewer Snapshot
+## System Snapshot
 
 | Signal | Evidence |
 | --- | --- |
 | Systems programming | C++17 modular backend, CMake, Docker, Makefile |
 | Market-data integration | CoinGecko REST/libcurl, Binance ticker feed, unified `IDataSource` |
 | Low-latency event path | Lock-free SPSC queue, 8.37M in-memory events/sec |
-| Alert latency | 7.45 us average, 10.9 us p99 local decision path |
+| Alert latency | 7.45 μs average, 10.9 μs p99 local decision path |
 | Deterministic validation | CSV replay, labeled scenarios, threshold sweep, precision/recall/F1 |
 | Fault tolerance | Circuit breaker implementation with tested state transitions |
-| Reviewer-friendly proof | `make verify` runs tests, benchmark, sample demo, replay demo, and backtest |
+| Reproducible verification | `make verify` runs tests, benchmark, sample demo, replay demo, and backtest |
 
 ## Highlights
 
@@ -37,6 +37,15 @@ USDC depeg replay scenario.
 - Performance benchmark suite with latency percentiles.
 - Fully reproducible local verification through `make verify`.
 
+## Core Implementation
+
+- `main.cpp` is the CLI entry point for sample, replay, and live data modes.
+- `multi_source_depeg_engine.cpp` contains the provider-mode engine with
+  REST/WebSocket ingestion, provider failover, alerting, and SQLite-backed
+  persistence.
+- `src/` and `include/` contain the modular core used by the tests and local
+  verification workflow.
+
 ## Latest Verification
 
 ```bash
@@ -48,10 +57,10 @@ Latest local benchmark from that workflow:
 | Metric | Result |
 | --- | --- |
 | Queue throughput | 8.37M events/sec |
-| Alert average latency | 7.45 us |
-| Alert p50 | 6.88 us |
-| Alert p95 | 9.83 us |
-| Alert p99 | 10.9 us |
+| Alert average latency | 7.45 μs |
+| Alert p50 | 6.88 μs |
+| Alert p95 | 9.83 μs |
+| Alert p99 | 10.9 μs |
 
 The benchmark measures the in-memory market-event handoff and alert decision
 path. Network latency is intentionally excluded so the core engine path can be
@@ -351,7 +360,7 @@ alert_iterations=25000 alert_avg_us=7.449 alert_p50_us=6.875 alert_p95_us=9.834 
 Interpretation:
 
 - About 8.37M in-memory events/sec through the queue benchmark.
-- About 10.9 us p99 alert latency for the local decision path.
+- About 10.9 μs p99 alert latency for the local decision path.
 - Includes risk scoring, feature engineering, and probability classification.
 - Excludes network latency to isolate core engine performance.
 
@@ -380,10 +389,9 @@ threshold=0.5000 labeled_records=9 tp=0 fp=0 tn=8 fn=1 precision=0.0000 recall=0
 symbol=USDC records=4 alerts=1 min_price=0.9820 max_score=0.4239 max_peg_deviation=0.0180 worst_level=medium first=2026-01-01T00:00:00Z last=2026-01-01T00:00:03Z
 ```
 
-The sample replay is intentionally small so reviewers can understand it
-quickly. The important point is the mechanism: replayed observations run
-through the same risk engine, labels are evaluated, and threshold tradeoffs are
-visible.
+The sample replay is intentionally small so the alert path can be inspected end
+to end. The important point is the mechanism: replayed observations run through
+the same risk engine, labels are evaluated, and threshold tradeoffs are visible.
 
 ## Docker
 
