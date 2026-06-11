@@ -1,0 +1,46 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "release",
+      "displayName": "Release",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "STABLECOIN_BUILD_BENCHMARKS": "ON",
+        "STABLECOIN_BUILD_MULTI_SOURCE_ENGINE": "OFF"
+      }
+    },
+    {
+      "name": "multi-source-engine",
+      "displayName": "Multi-Source Engine",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/multi-source-engine",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "STABLECOIN_BUILD_BENCHMARKS": "ON",
+        "STABLECOIN_BUILD_MULTI_SOURCE_ENGINE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "multi-source-engine",
+      "configurePreset": "multi-source-engine"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}
